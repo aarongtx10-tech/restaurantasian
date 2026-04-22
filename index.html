@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asian Thai – Restaurant Thaïlandais à Igny</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c8972a;
+      --gold-light: #e8bb5a;
+      --gold-pale: #f5e0a0;
+      --dark: #0d0b08;
+      --dark-2: #16120d;
+      --dark-3: #1f1a12;
+      --cream: #f2ead8;
+      --text: #d4c8a8;
+      --text-light: #e8dfc4;
+      --red: #9b2020;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: linear-gradient(to bottom, rgba(13,11,8,.95) 0%, rgba(13,11,8,0) 100%);
+      transition: background .4s;
+    }
+    nav.scrolled { background: rgba(13,11,8,.97); border-bottom: 1px solid rgba(200,151,42,.15); }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 600; letter-spacing: .15em;
+      color: var(--gold-light); text-decoration: none; text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--text); text-decoration: none; font-size: .78rem;
+      letter-spacing: .18em; text-transform: uppercase; font-weight: 400;
+      transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      background: transparent; border: 1px solid var(--gold);
+      color: var(--gold); padding: .55rem 1.6rem;
+      font-family: 'Jost', sans-serif; font-size: .72rem;
+      letter-spacing: .2em; text-transform: uppercase; cursor: pointer;
+      transition: all .3s; text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--dark); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; height: 100vh; min-height: 650px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1559314809-0d155014e29e?w=1600&q=80');
+      background-size: cover; background-position: center 40%;
+      transform: scale(1.05);
+      animation: heroZoom 12s ease-out forwards;
+    }
+    @keyframes heroZoom { from { transform: scale(1.05); } to { transform: scale(1); } }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(13,11,8,.55) 0%,
+        rgba(13,11,8,.35) 40%,
+        rgba(13,11,8,.75) 80%,
+        rgba(13,11,8,1) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; padding: 0 1rem; }
+    .hero-tag {
+      display: inline-block;
+      font-size: .7rem; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--gold-light); border: 1px solid rgba(200,151,42,.4);
+      padding: .4rem 1.2rem; margin-bottom: 1.8rem;
+      animation: fadeUp .8s .2s both;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 300; line-height: 1;
+      color: #fff; letter-spacing: .08em;
+      animation: fadeUp .8s .4s both;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-light); }
+    .hero-subtitle {
+      font-size: .85rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--text); margin-top: 1.2rem;
+      animation: fadeUp .8s .6s both;
+    }
+    .hero-actions {
+      display: flex; gap: 1.2rem; justify-content: center;
+      margin-top: 2.5rem;
+      animation: fadeUp .8s .8s both;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--dark);
+      padding: .85rem 2.4rem; font-family: 'Jost', sans-serif;
+      font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
+      font-weight: 500; text-decoration: none; transition: all .3s;
+    }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,.4); color: #fff;
+      padding: .85rem 2.4rem; font-family: 'Jost', sans-serif;
+      font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
+      text-decoration: none; transition: all .3s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold-light); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center;
+      gap: .5rem; animation: fadeUp .8s 1.2s both;
+    }
+    .hero-scroll span {
+      font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, rgba(200,151,42,.6), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: .4; } 50% { opacity: 1; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 4rem; }
+    .section-label {
+      display: flex; align-items: center; gap: 1rem;
+      font-size: .65rem; letter-spacing: .4em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: ''; width: 40px; height: 1px; background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 300; line-height: 1.15; color: var(--cream);
+    }
+    .section-title em { font-style: italic; color: var(--gold-light); }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--dark-2);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative; height: 560px;
+    }
+    .about-img-main {
+      width: 75%; height: 100%; object-fit: cover;
+      filter: brightness(.9) sepia(.08);
+    }
+    .about-img-accent {
+      position: absolute; bottom: -30px; right: 0;
+      width: 55%; height: 55%; object-fit: cover;
+      border: 5px solid var(--dark-2);
+      filter: brightness(.85) sepia(.1);
+    }
+    .about-badge {
+      position: absolute; top: 30px; right: 30px;
+      width: 110px; height: 110px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: var(--dark-2);
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .about-badge .num {
+      font-size: 2rem; color: var(--gold-light); line-height: 1;
+    }
+    .about-badge .txt {
+      font-size: .55rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--text); text-align: center;
+    }
+    .about-text { padding-right: 2rem; }
+    .about-text p {
+      font-size: .95rem; color: var(--text); margin: 1.5rem 0;
+      font-weight: 300; line-height: 1.85;
+    }
+    .about-stats {
+      display: flex; gap: 2.5rem; margin-top: 2.5rem;
+      padding-top: 2rem; border-top: 1px solid rgba(200,151,42,.15);
+    }
+    .stat { text-align: center; }
+    .stat .n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; color: var(--gold-light); line-height: 1;
+    }
+    .stat .l {
+      font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--text); margin-top: .3rem;
+    }
+
+    /* ── SPECIALITES ── */
+    #menu { background: var(--dark-3); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 4rem;
+    }
+    .menu-card {
+      position: relative; overflow: hidden;
+      aspect-ratio: 4/5; cursor: pointer;
+    }
+    .menu-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s cubic-bezier(.25,.46,.45,.94), filter .6s;
+      filter: brightness(.75) sepia(.15);
+    }
+    .menu-card:hover img {
+      transform: scale(1.06); filter: brightness(.6) sepia(.2);
+    }
+    .menu-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,11,8,.9) 0%, transparent 55%);
+    }
+    .menu-card-body {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.8rem 1.6rem;
+    }
+    .menu-card-cat {
+      font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .5rem;
+    }
+    .menu-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; color: #fff; line-height: 1.2;
+    }
+    .menu-card-desc {
+      font-size: .78rem; color: rgba(255,255,255,.55);
+      margin-top: .4rem; max-height: 0; overflow: hidden;
+      transition: max-height .4s, opacity .4s;
+      opacity: 0;
+    }
+    .menu-card:hover .menu-card-desc {
+      max-height: 80px; opacity: 1;
+    }
+    .menu-card-price {
+      display: inline-block; margin-top: .8rem;
+      font-size: .8rem; color: var(--gold-light); letter-spacing: .05em;
+    }
+    .menu-full-cta {
+      text-align: center; margin-top: 3.5rem;
+    }
+
+    /* ── SIGNATURE DISH (WIDE) ── */
+    .feature-dish {
+      background: var(--dark-2);
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 520px; overflow: hidden;
+    }
+    .feature-dish-img {
+      position: relative; overflow: hidden;
+    }
+    .feature-dish-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(.85);
+      transition: transform 8s linear;
+    }
+    .feature-dish:hover .feature-dish-img img { transform: scale(1.04); }
+    .feature-dish-content {
+      padding: 5rem 4.5rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .feature-dish-content p {
+      font-size: .93rem; line-height: 1.85; color: var(--text);
+      margin: 1.5rem 0;
+    }
+
+    /* ── REVIEWS ── */
+    #avis { background: var(--dark); }
+    .stars { color: var(--gold); font-size: 1rem; letter-spacing: .1em; }
+    .reviews-header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; margin-bottom: 3.5rem;
+    }
+    .rating-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem; color: var(--gold-light); line-height: 1;
+    }
+    .rating-meta {
+      font-size: .75rem; color: var(--text); letter-spacing: .1em;
+    }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .review-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(200,151,42,.1);
+      padding: 2rem 1.8rem;
+      transition: border-color .3s;
+    }
+    .review-card:hover { border-color: rgba(200,151,42,.35); }
+    .review-card .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem; color: var(--gold); line-height: .8;
+      margin-bottom: .5rem; display: block;
+    }
+    .review-text {
+      font-size: .88rem; line-height: 1.75;
+      color: var(--text-light); font-style: italic;
+    }
+    .review-author {
+      margin-top: 1.5rem; display: flex; align-items: center; gap: .8rem;
+    }
+    .review-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--dark-3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; color: var(--gold); font-weight: 500;
+      border: 1px solid rgba(200,151,42,.3);
+    }
+    .review-name {
+      font-size: .78rem; font-weight: 500; color: var(--cream);
+      letter-spacing: .05em;
+    }
+    .review-date {
+      font-size: .68rem; color: rgba(212,200,168,.45);
+    }
+
+    /* ── INFOS PRATIQUES ── */
+    #infos {
+      background: var(--dark-3);
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 0;
+    }
+    .infos-map {
+      position: relative; min-height: 450px; overflow: hidden;
+      background: #111;
+    }
+    .infos-map iframe {
+      width: 100%; height: 100%; border: 0; filter: brightness(.8) sepia(.2);
+    }
+    .infos-map-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to right, transparent 70%, var(--dark-3) 100%);
+    }
+    .infos-content {
+      padding: 5rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .infos-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .info-block {}
+    .info-block h4 {
+      font-size: .65rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .8rem;
+    }
+    .info-block p, .info-block a {
+      font-size: .88rem; color: var(--text);
+      text-decoration: none; line-height: 1.8;
+      display: block;
+    }
+    .info-block a:hover { color: var(--gold-light); }
+    .hours-row {
+      display: flex; justify-content: space-between;
+      font-size: .83rem; color: var(--text);
+      padding: .3rem 0; border-bottom: 1px solid rgba(200,151,42,.08);
+    }
+    .hours-row .day { letter-spacing: .05em; }
+    .hours-row .time { color: var(--text-light); }
+    .hours-row.closed .time { color: rgba(155,32,32,.8); }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(135deg, #1a1208 0%, #2a1c0a 50%, #1a1208 100%);
+      padding: 6rem 4rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-band::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(200,151,42,.08) 0%, transparent 70%);
+    }
+    .cta-band h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--cream); font-weight: 300;
+      position: relative; z-index: 1;
+    }
+    .cta-band h2 em { font-style: italic; color: var(--gold-light); }
+    .cta-band p {
+      font-size: .88rem; color: var(--text);
+      margin: 1rem 0 2.5rem;
+      position: relative; z-index: 1;
+    }
+    .cta-actions {
+      display: flex; gap: 1.2rem; justify-content: center;
+      position: relative; z-index: 1;
+    }
+    .btn-tel {
+      background: var(--gold); color: var(--dark);
+      padding: .9rem 2.8rem; font-family: 'Jost', sans-serif;
+      font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+      font-weight: 500; text-decoration: none; transition: all .3s;
+      display: inline-flex; align-items: center; gap: .6rem;
+    }
+    .btn-tel:hover { background: var(--gold-light); }
+
+    /* ── GALLERY ROW ── */
+    .gallery-strip {
+      display: flex; height: 300px; overflow: hidden;
+    }
+    .gallery-strip div {
+      flex: 1; overflow: hidden;
+    }
+    .gallery-strip div img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .8s, filter .8s;
+      filter: brightness(.7) sepia(.1);
+    }
+    .gallery-strip div:hover img {
+      transform: scale(1.06); filter: brightness(.9) sepia(0);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 3.5rem 4rem 2rem;
+      border-top: 1px solid rgba(200,151,42,.1);
+    }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 2.5rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; color: var(--gold-light); font-weight: 300;
+      letter-spacing: .15em; text-transform: uppercase;
+    }
+    .footer-logo span { display: block; font-size: .6rem; letter-spacing: .35em; color: var(--text); }
+    .footer-links { display: flex; gap: 3rem; }
+    .footer-links-col h5 {
+      font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .footer-links-col a {
+      display: block; color: var(--text); text-decoration: none;
+      font-size: .82rem; line-height: 2; transition: color .3s;
+    }
+    .footer-links-col a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      padding-top: 1.5rem; border-top: 1px solid rgba(200,151,42,.06);
+      display: flex; justify-content: space-between;
+      font-size: .7rem; color: rgba(212,200,168,.3); letter-spacing: .05em;
+    }
+
+    /* ── ORNAMENT ── */
+    .ornament {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1rem; margin: 1.5rem 0;
+    }
+    .ornament::before, .ornament::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(200,151,42,.4), transparent);
+    }
+    .ornament-icon { color: var(--gold); font-size: .8rem; letter-spacing: .4em; }
+
+    /* ── HAMBURGER ── */
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center;
+      gap: 5px; width: 36px; height: 36px; cursor: pointer;
+      background: none; border: none; padding: 0; z-index: 200;
+    }
+    .nav-hamburger span {
+      display: block; width: 100%; height: 1.5px;
+      background: var(--gold-light);
+      transition: transform .35s, opacity .35s, width .35s;
+      transform-origin: center;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .nav-drawer {
+      display: none; position: fixed; inset: 0; z-index: 150;
+      background: rgba(13,11,8,.98);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 2.5rem;
+    }
+    .nav-drawer.open { display: flex; }
+    .nav-drawer a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; color: var(--cream); text-decoration: none;
+      font-weight: 300; letter-spacing: .1em;
+      transition: color .2s;
+    }
+    .nav-drawer a:hover { color: var(--gold-light); }
+    .nav-drawer .drawer-cta {
+      font-family: 'Jost', sans-serif;
+      font-size: .8rem; letter-spacing: .25em; text-transform: uppercase;
+      border: 1px solid var(--gold); color: var(--gold);
+      padding: .8rem 2.4rem; margin-top: 1rem;
+    }
+
+    /* ── FIXED MOBILE CALL BAR ── */
+    .mobile-call-bar {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 120;
+      background: var(--gold); color: var(--dark);
+      padding: 1rem 1.5rem;
+      align-items: center; justify-content: center; gap: .8rem;
+      font-family: 'Jost', sans-serif; font-size: .85rem;
+      font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 -4px 20px rgba(0,0,0,.4);
+    }
+
+    /* ── TABLET (max 1024px) ── */
+    @media (max-width: 1024px) {
+      #about { gap: 3rem; }
+      .feature-dish-content { padding: 3.5rem 2.5rem; }
+      .infos-content { padding: 3.5rem 2.5rem; }
+      .footer-links { gap: 1.8rem; }
+    }
+
+    /* ── MOBILE (max 768px) ── */
+    @media (max-width: 768px) {
+
+      /* Nav */
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+
+      /* Fixed call bar */
+      .mobile-call-bar { display: flex; }
+
+      /* Add bottom padding so content isn't hidden behind call bar */
+      body { padding-bottom: 60px; }
+
+      /* Global section padding */
+      section { padding: 3.5rem 1.2rem; }
+
+      /* Hero */
+      .hero { min-height: 100svh; }
+      .hero-tag {
+        font-size: .58rem; letter-spacing: .2em;
+        padding: .35rem .8rem; margin-bottom: 1.2rem;
+      }
+      .hero-subtitle { font-size: .72rem; letter-spacing: .15em; }
+      .hero-actions {
+        flex-direction: column; align-items: center; gap: .8rem;
+        margin-top: 1.8rem;
+      }
+      .btn-primary, .btn-secondary {
+        width: 100%; max-width: 280px; text-align: center;
+        padding: .9rem 1.5rem;
+      }
+      .hero-scroll { display: none; }
+
+      /* Gallery strip */
+      .gallery-strip { height: 130px; }
+      .gallery-strip div:nth-child(4),
+      .gallery-strip div:nth-child(5) { display: none; }
+
+      /* About */
+      #about {
+        grid-template-columns: 1fr;
+        gap: 2.5rem; padding: 3.5rem 1.2rem;
+      }
+      .about-img-wrap {
+        height: 260px; order: -1;
+      }
+      .about-img-main { width: 100%; height: 100%; }
+      .about-img-accent { display: none; }
+      .about-badge {
+        top: 12px; right: 12px;
+        width: 80px; height: 80px;
+      }
+      .about-badge .num { font-size: 1.4rem; }
+      .about-badge .txt { font-size: .45rem; }
+      .about-text { padding-right: 0; }
+      .about-stats { gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+      .stat .n { font-size: 1.7rem; }
+
+      /* Menu grid */
+      .menu-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3px; margin-top: 2rem;
+      }
+      .menu-card { aspect-ratio: 3/4; }
+      .menu-card-name { font-size: 1.05rem; }
+      .menu-card-body { padding: 1rem; }
+      /* On mobile, always show desc (no hover) */
+      .menu-card-desc { max-height: 60px; opacity: 1; font-size: .7rem; }
+      .menu-card-price { margin-top: .4rem; }
+
+      /* Feature dish */
+      .feature-dish { grid-template-columns: 1fr; }
+      .feature-dish-img { height: 240px; }
+      .feature-dish-content {
+        padding: 2.5rem 1.2rem;
+      }
+      .feature-dish-content .btn-primary {
+        align-self: stretch; text-align: center;
+      }
+
+      /* Reviews */
+      .reviews-header {
+        flex-direction: column; gap: 1rem; align-items: flex-start;
+        margin-bottom: 2rem;
+      }
+      .rating-big { font-size: 3.5rem; }
+      .reviews-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .review-card { padding: 1.5rem 1.2rem; }
+
+      /* CTA Band */
+      .cta-band { padding: 4rem 1.2rem; }
+      .cta-actions { flex-direction: column; align-items: center; gap: .8rem; }
+      .btn-tel {
+        width: 100%; max-width: 280px; justify-content: center;
+        padding: .9rem 1.5rem;
+      }
+      .cta-actions > a:last-child {
+        width: 100%; max-width: 280px; text-align: center;
+        padding: .9rem 1.5rem !important;
+      }
+
+      /* Infos */
+      #infos { grid-template-columns: 1fr; }
+      .infos-map { min-height: 220px; }
+      .infos-map-overlay { display: none; }
+      .infos-content { padding: 2.5rem 1.2rem; }
+      .infos-grid {
+        grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;
+      }
+      .info-block[style*="span 2"] { grid-column: span 2; }
+      .hours-row { font-size: .78rem; }
+      .hours-row .time { font-size: .72rem; }
+
+      /* Footer */
+      footer { padding: 2.5rem 1.2rem 1.5rem; }
+      .footer-top { flex-direction: column; gap: 2rem; }
+      .footer-links { flex-direction: column; gap: 1.5rem; }
+      .footer-bottom { flex-direction: column; gap: .4rem; text-align: center; }
+    }
+
+    /* ── SMALL PHONES (max 420px) ── */
+    @media (max-width: 420px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-card { aspect-ratio: 16/9; }
+      .infos-grid { grid-template-columns: 1fr; }
+      .info-block[style*="span 2"] { grid-column: span 1; }
+      .about-stats { gap: 1rem; }
+      .hero-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE DRAWER -->
+<div class="nav-drawer" id="navDrawer">
+  <a href="#about"  onclick="closeDrawer()">Le Restaurant</a>
+  <a href="#menu"   onclick="closeDrawer()">Spécialités</a>
+  <a href="#avis"   onclick="closeDrawer()">Avis</a>
+  <a href="#infos"  onclick="closeDrawer()">Horaires</a>
+  <a class="drawer-cta" href="tel:+33164487058">📞 Appeler</a>
+</div>
+
+<!-- FIXED MOBILE CALL BAR -->
+<a class="mobile-call-bar" href="tel:+33164487058">📞 &nbsp;Appeler · 01 64 48 70 58</a>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#">Asian Thai</a>
+  <ul class="nav-links">
+    <li><a href="#about">Le Restaurant</a></li>
+    <li><a href="#menu">Spécialités</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#infos">Horaires</a></li>
+  </ul>
+  <a class="nav-cta" href="tel:+33164487058">Réserver</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Ouvrir le menu" onclick="toggleDrawer()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Restaurant Thaïlandais à Igny · Île-de-France ✦</div>
+    <h1 class="hero-title">Asian<br><em>Thai</em></h1>
+    <p class="hero-subtitle">Saveurs authentiques · Produits frais · Fait maison</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#menu">Découvrir la carte</a>
+      <a class="btn-secondary" href="tel:+33164487058">📞 Réserver une table</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Découvrir</span>
+  </div>
+</section>
+
+<!-- GALLERY STRIP -->
+<div class="gallery-strip">
+  <div><img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80" alt="Cuisine thaï" /></div>
+  <div><img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80" alt="Pad thaï" /></div>
+  <div><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Plat asiatique" /></div>
+  <div><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="Plats" /></div>
+  <div><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=80" alt="Dessert mangue" /></div>
+</div>
+
+<!-- À PROPOS -->
+<section id="about">
+  <div class="about-img-wrap">
+    <img class="about-img-main" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Ambiance restaurant" />
+    <img class="about-img-accent" src="https://images.unsplash.com/photo-1562802378-063ec186a863?w=600&q=80" alt="Cuisine" />
+    <div class="about-badge">
+      <div class="num">4,3</div>
+      <div class="txt">Note<br>Google</div>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="section-label">Notre histoire</div>
+    <h2 class="section-title">Un voyage culinaire<br>au cœur de la <em>Thaïlande</em></h2>
+    <div class="ornament"><span class="ornament-icon">✦ ✦ ✦</span></div>
+    <p>
+      Bienvenue chez <strong>Asian Thai</strong>, votre restaurant thaïlandais au cœur d'Igny depuis 2017. 
+      Nous vous proposons une cuisine authentique, préparée chaque jour avec des produits frais 
+      et des recettes transmises avec passion.
+    </p>
+    <p>
+      Des subtils mélanges sucrés-salés, des épices soigneusement sélectionnées, 
+      des portions généreuses — le tout dans une ambiance chaleureuse et accueillante. 
+      En famille, entre amis ou pour un repas d'affaires, nous sommes ravis de vous recevoir.
+    </p>
+    <p>
+      Repas sur place, à emporter ou en livraison — nous nous adaptons à votre rythme.
+    </p>
+    <div class="about-stats">
+      <div class="stat"><div class="n">279+</div><div class="l">Avis clients</div></div>
+      <div class="stat"><div class="n">4,3★</div><div class="l">Note moyenne</div></div>
+      <div class="stat"><div class="n">8 ans</div><div class="l">D'expérience</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">Fait maison</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPÉCIALITÉS / MENU -->
+<section id="menu">
+  <div class="section-label">La carte</div>
+  <h2 class="section-title">Nos <em>Spécialités</em></h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=700&q=80" alt="Phad Thaï" />
+      <div class="menu-card-overlay"></div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Incontournable</div>
+        <div class="menu-card-name">Phad Thaï<br>Poulet ou Crevettes</div>
+        <div class="menu-card-desc">Nouilles de riz sautées aux œufs, germes de soja, cacahuètes et sauce tamarin. La signature thaïlandaise.</div>
+        <span class="menu-card-price">À partir de 12 €</span>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=700&q=80" alt="Bo Bun" />
+      <div class="menu-card-overlay"></div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Bestseller</div>
+        <div class="menu-card-name">Bo Bun<br>Salade de Vermicelles</div>
+        <div class="menu-card-desc">Vermicelles de riz, crudités fraîches et nems au poulet croustillants. Léger et savoureux.</div>
+        <span class="menu-card-price">À partir de 10 €</span>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=700&q=80" alt="Curry Vert" />
+      <div class="menu-card-overlay"></div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Thaïlandais</div>
+        <div class="menu-card-name">Curry Vert<br>de Poulet</div>
+        <div class="menu-card-desc">Poulet mijotés dans une sauce au lait de coco, pâte de curry vert, basilic thaï et légumes de saison.</div>
+        <span class="menu-card-price">À partir de 13 €</span>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700&q=80" alt="Loc Lac" />
+      <div class="menu-card-overlay"></div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Viande</div>
+        <div class="menu-card-name">Lôc Lac<br>Bœuf sauté</div>
+        <div class="menu-card-desc">Cubes de bœuf sautés à la sauce d'huître, servis sur salade fraîche avec riz parfumé.</div>
+        <span class="menu-card-price">À partir de 14 €</span>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=700&q=80" alt="Riz gluant mangue" />
+      <div class="menu-card-overlay"></div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Dessert</div>
+        <div class="menu-card-name">Riz Gluant<br>à la Mangue</div>
+        <div class="menu-card-desc">Riz gluant au lait de coco servi avec de la mangue fraîche. Le dessert thaïlandais par excellence.</div>
+        <span class="menu-card-price">7 €</span>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1562802378-063ec186a863?w=700&q=80" alt="Fois Gras Tamarin" />
+      <div class="menu-card-overlay"></div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">Entrée gastronomique</div>
+        <div class="menu-card-name">Foie Gras<br>Sauce Tamarin</div>
+        <div class="menu-card-desc">Foie gras mi-cuit sublimé d'une sauce tamarin maison. Un mariage franco-thaï audacieux et raffiné.</div>
+        <span class="menu-card-price">À partir de 16 €</span>
+      </div>
+    </div>
+  </div>
+  <div class="menu-full-cta">
+    <a class="btn-secondary" href="tel:+33164487058" style="display:inline-block; margin-top:1rem;">
+      Commander ou réserver → 01 64 48 70 58
+    </a>
+  </div>
+</section>
+
+<!-- PLAT SIGNATURE FEATURE -->
+<div class="feature-dish">
+  <div class="feature-dish-img">
+    <img src="https://images.unsplash.com/photo-1551326844-4df70f78d0e9?w=1000&q=80" alt="Plat signature" />
+  </div>
+  <div class="feature-dish-content">
+    <div class="section-label">Notre engagement</div>
+    <h2 class="section-title">Produits frais,<br>saveurs <em>authentiques</em></h2>
+    <div class="ornament"><span class="ornament-icon">✦</span></div>
+    <p>
+      Chaque plat est préparé à la commande avec des ingrédients soigneusement sélectionnés. 
+      Nous valorisons les recettes traditionnelles thaïlandaises, transmises avec amour et 
+      adaptées pour vous offrir une expérience culinaire mémorable.
+    </p>
+    <p>
+      Régulièrement classés parmi les meilleurs restaurants à Igny, 
+      nous sommes fiers de compter parmi nos clients de nombreux fidèles qui reviennent 
+      semaine après semaine pour retrouver ces saveurs d'Asie du Sud-Est.
+    </p>
+    <a class="btn-primary" href="tel:+33164487058" style="align-self:flex-start; margin-top:.5rem;">
+      Réserver ma table
+    </a>
+  </div>
+</div>
+
+<!-- AVIS -->
+<section id="avis">
+  <div class="reviews-header">
+    <div>
+      <div class="section-label">Ce qu'ils disent</div>
+      <h2 class="section-title">Avis de nos <em>clients</em></h2>
+    </div>
+    <div style="text-align:right">
+      <div class="rating-big">4,3</div>
+      <div class="stars">★★★★☆</div>
+      <div class="rating-meta">279 avis vérifiés Google</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <span class="quote-mark">"</span>
+      <p class="review-text">Régulièrement cliente depuis maintenant 3 ans dans ce restaurant Thai, je ne peux que le recommander ! Le rapport qualité-prix est plus que convenable, les produits sont frais et les plats généreux. Allez-y les yeux fermés !!</p>
+      <div class="review-author">
+        <div class="review-avatar">C</div>
+        <div>
+          <div class="review-name">Cliente fidèle</div>
+          <div class="stars" style="font-size:.65rem;">★★★★★</div>
+          <div class="review-date">il y a 1 mois</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <span class="quote-mark">"</span>
+      <p class="review-text">Des produits frais, de très bonnes recettes... Un accueil chaleureux. Le rapport qualité prix est très bon vu les plats copieux proposés. L'accueil est toujours chaleureux.</p>
+      <div class="review-author">
+        <div class="review-avatar">T</div>
+        <div>
+          <div class="review-name">Christophe B.</div>
+          <div class="stars" style="font-size:.65rem;">★★★★★</div>
+          <div class="review-date">Local Guide · 33 avis</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <span class="quote-mark">"</span>
+      <p class="review-text">Au top, bon accueil, la nourriture est savoureuse. Je recommande vivement ce restaurant pour ses plats authentiques et ses saveurs qui transportent directement en Thaïlande.</p>
+      <div class="review-author">
+        <div class="review-avatar">L</div>
+        <div>
+          <div class="review-name">Liliana F.</div>
+          <div class="stars" style="font-size:.65rem;">★★★★★</div>
+          <div class="review-date">il y a 2 ans · 4 photos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Prêt à vivre une expérience<br>culinaire <em>inoubliable</em> ?</h2>
+  <p>Repas sur place · Vente à emporter · Livraison · Tickets Restaurant acceptés</p>
+  <div class="cta-actions">
+    <a class="btn-tel" href="tel:+33164487058">
+      📞 01 64 48 70 58
+    </a>
+    <a class="btn-secondary" href="https://maps.google.com/?q=22+Rue+Pierre+Lescot+91430+Igny" target="_blank" style="display:inline-block; padding:.9rem 2.4rem; border:1px solid rgba(255,255,255,.4); color:#fff; font-family:Jost,sans-serif; font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; text-decoration:none;">
+      📍 Nous trouver
+    </a>
+  </div>
+</div>
+
+<!-- INFOS PRATIQUES -->
+<section id="infos" style="padding:0;">
+  <div class="infos-map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2630.3!2d2.2209!3d48.7332!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s22+Rue+Pierre+Lescot%2C+91430+Igny!5e0!3m2!1sfr!2sfr!4v1"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <div class="infos-map-overlay"></div>
+  </div>
+  <div class="infos-content">
+    <div class="section-label">Nous rendre visite</div>
+    <h2 class="section-title">Infos <em>pratiques</em></h2>
+    <div class="infos-grid">
+      <div class="info-block">
+        <h4>Adresse</h4>
+        <p>22 Rue Pierre Lescot<br>91430 Igny<br>Île-de-France</p>
+      </div>
+      <div class="info-block">
+        <h4>Contact</h4>
+        <a href="tel:+33164487058">01 64 48 70 58</a>
+        <a href="mailto:sovandaraleng22@gmail.com">sovandaraleng22@gmail.com</a>
+      </div>
+      <div class="info-block" style="grid-column: span 2;">
+        <h4>Horaires d'ouverture</h4>
+        <div class="hours-row"><span class="day">Lundi</span><span class="time">12h00–14h30 · 19h00–22h30</span></div>
+        <div class="hours-row"><span class="day">Mardi</span><span class="time">12h00–14h30 · 18h30–22h30</span></div>
+        <div class="hours-row"><span class="day">Mercredi</span><span class="time">12h00–14h30 · 18h30–22h30</span></div>
+        <div class="hours-row"><span class="day">Jeudi</span><span class="time">12h00–14h30 · 18h30–22h30</span></div>
+        <div class="hours-row"><span class="day">Vendredi</span><span class="time">12h00–14h30 · 18h30–22h30</span></div>
+        <div class="hours-row"><span class="day">Samedi</span><span class="time">12h00–14h30 · 18h30–22h30</span></div>
+        <div class="hours-row closed"><span class="day">Dimanche</span><span class="time">Fermé</span></div>
+      </div>
+    </div>
+    <div style="margin-top:2rem;">
+      <p style="font-size:.75rem; color:var(--text); letter-spacing:.05em; line-height:2;">
+        💳 CB · AMEX · Ticket Restaurant · PayPal · Espèces<br>
+        ♿ Accessible PMR · 🌐 WiFi gratuit · 🌿 Terrasse chauffée
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        Asian Thai
+        <span>Restaurant Thaïlandais · Igny</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-links-col">
+        <h5>Navigation</h5>
+        <a href="#about">Le Restaurant</a>
+        <a href="#menu">La Carte</a>
+        <a href="#avis">Avis Clients</a>
+        <a href="#infos">Horaires</a>
+      </div>
+      <div class="footer-links-col">
+        <h5>Services</h5>
+        <a href="#">Repas sur place</a>
+        <a href="#">Vente à emporter</a>
+        <a href="#">Livraison</a>
+        <a href="#">Réservation de groupe</a>
+      </div>
+      <div class="footer-links-col">
+        <h5>Nous contacter</h5>
+        <a href="tel:+33164487058">01 64 48 70 58</a>
+        <a href="mailto:sovandaraleng22@gmail.com">Email</a>
+        <a href="https://maps.google.com/?q=22+Rue+Pierre+Lescot+91430+Igny" target="_blank">Google Maps</a>
+        <a href="https://asian-thai-igny.eatbu.com" target="_blank">Site officiel</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Asian Thai · Igny · Tous droits réservés</span>
+    <span>22 Rue Pierre Lescot · 91430 Igny · France</span>
+  </div>
+</footer>
+
+<script>
+  // Hamburger menu
+  function toggleDrawer() {
+    const drawer = document.getElementById('navDrawer');
+    const btn = document.getElementById('hamburger');
+    drawer.classList.toggle('open');
+    btn.classList.toggle('open');
+    document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+  }
+  function closeDrawer() {
+    document.getElementById('navDrawer').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Nav scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(
+    '.menu-card, .review-card, .about-stats .stat, .info-block'
+  ).forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity .7s, transform .7s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
